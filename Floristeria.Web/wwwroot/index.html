@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Floralia - Sistema de gestión de pedidos para floristerías">
+
+    <title>Floralia | Sistema de gestión</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="flower-2"></i>
+                </div>
+
+                <h1>Floralia</h1>
+                <p>Cada flor cuenta una historia.</p>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="menu-label">MENÚ PRINCIPAL</p>
+
+            <nav class="navigation">
+
+                <button class="nav-link active" data-page="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Inicio</span>
+                </button>
+
+                <button class="nav-link" data-page="products">
+                    <i data-lucide="flower"></i>
+                    <span>Productos</span>
+                </button>
+
+                <button class="nav-link" data-page="customers">
+                    <i data-lucide="users"></i>
+                    <span>Clientes</span>
+                </button>
+
+                <button class="nav-link" data-page="orders">
+                    <i data-lucide="shopping-bag"></i>
+                    <span>Pedidos</span>
+                </button>
+
+                <button class="nav-link" data-page="deliveries">
+                    <i data-lucide="truck"></i>
+                    <span>Entregas</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-divider"></div>
+
+                <i data-lucide="heart"></i>
+
+                <p>Hecho para florecer.</p>
+                <small>Floralia &copy; 2026</small>
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle"
+                            aria-label="Abrir menú"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Inicio</h2>
+                        <p id="pageSubtitle">Panel general de Floralia</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="current-date" id="currentDate"></div>
+
+                    <div class="user-profile">
+                        <div class="avatar">S</div>
+
+                        <div class="user-info">
+                            <strong>Sheila</strong>
+                            <small>Administración</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="page-content" id="pageContent">
+
+                <div class="welcome-banner">
+
+                    <div class="welcome-text">
+                        <span class="welcome-label">TU ESPACIO FLORAL</span>
+
+                        <h2>¡Bienvenida a Floralia!</h2>
+
+                        <p>
+                            Gestiona tus productos, clientes, pedidos
+                            y entregas desde un solo lugar.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration" aria-hidden="true">
+                        <i data-lucide="flower-2"></i>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>Resumen general</h2>
+                    <p>Conoce el estado actual de tu floristería.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon pink">
+                            <i data-lucide="flower"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Productos</p>
+                            <h3 id="totalProducts">—</h3>
+                            <small>Productos registrados</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Clientes</p>
+                            <h3 id="totalCustomers">—</h3>
+                            <small>Clientes registrados</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon pink">
+                            <i data-lucide="shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Pedidos</p>
+                            <h3 id="totalOrders">—</h3>
+                            <small>Pedidos registrados</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green">
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Entregas</p>
+                            <h3 id="totalDeliveries">—</h3>
+                            <small>Entregas registradas</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <section class="content-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Pedidos recientes</h2>
+                            <p>Últimos movimientos de tu floristería.</p>
+                        </div>
+
+                        <button class="button button-secondary"
+                                data-page="orders">
+                            Ver todos
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentOrders">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        Cargando pedidos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <footer class="main-footer">
+                <p>Floralia &copy; 2026</p>
+                <p>Cada flor cuenta una historia.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="toast-container" id="toastContainer"
+         aria-live="polite"></div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

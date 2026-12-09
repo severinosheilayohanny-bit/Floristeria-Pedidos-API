@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "Floralia - Full System",
+    "Projects": [
+      {
+        "Path": "Floristeria.API\\Floristeria.API.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Floristeria.Web\\Floristeria.Web.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  }
+]
