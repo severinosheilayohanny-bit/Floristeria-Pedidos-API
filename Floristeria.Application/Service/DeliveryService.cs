@@ -69,12 +69,8 @@ namespace Floristeria.Application.Service
             var createdDelivery =
                 await _deliveryRepository.AddAsync(delivery);
 
-            return new ServiceResult
-            {
-                Success = true,
-                Message = "Entrega creada correctamente.",
-                Data = createdDelivery
-            };
+            return CreateSuccessResult(
+    "Entrega creada correctamente.", createdDelivery);
         }
 
         public async Task<bool> UpdateAsync(
@@ -102,7 +98,7 @@ namespace Floristeria.Application.Service
             return await _deliveryRepository.UpdateAsync(delivery);
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public override async Task<bool> DeleteAsync(int id)
         {
             return await _deliveryRepository.DeleteAsync(id);
         }

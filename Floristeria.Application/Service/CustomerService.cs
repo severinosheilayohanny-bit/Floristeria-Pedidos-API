@@ -56,7 +56,7 @@ namespace Floristeria.Application.Service
             return await _customerRepository.UpdateAsync(customer);
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public override async Task<bool> DeleteAsync(int id)
         {
             return await _customerRepository.DeleteAsync(id);
         }
