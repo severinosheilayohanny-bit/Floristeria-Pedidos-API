@@ -55,11 +55,25 @@ namespace Floristeria.Infrastructure.Repositories
         public async Task<bool> UpdateAsync(Delivery delivery)
         {
             var existingDelivery = await _context.Deliveries
-                .FindAsync(delivery.Id);
+                .Include(d => d.Order)
+                .FirstOrDefaultAsync(d => d.Id == delivery.Id);
 
-            if (existingDelivery == null)
+            if (existingDelivery == null ||
+                existingDelivery.Status == "Delivered" ||
+                existingDelivery.Status == "Cancelled")
             {
                 return false;
+            }
+
+            if (delivery.Status == "Delivered")
+            {
+                if (existingDelivery.Order == null ||
+                    existingDelivery.Order.Status == "Cancelled")
+                {
+                    return false;
+                }
+
+                existingDelivery.Order.Status = "Completed";
             }
 
             existingDelivery.Status = delivery.Status;

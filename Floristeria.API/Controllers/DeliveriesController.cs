@@ -1,4 +1,5 @@
 ﻿using Floristeria.Application.Contract;
+using Floristeria.Application.Core;
 using Floristeria.Application.Dtos.Delivery;
 using Floristeria.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,6 @@ namespace Floristeria.API.Controllers
             _deliveryService = deliveryService;
         }
 
-        // GET: api/deliveries
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Delivery>>> GetDeliveries()
         {
@@ -25,7 +25,6 @@ namespace Floristeria.API.Controllers
             return Ok(deliveries);
         }
 
-        // GET: api/deliveries/1
         [HttpGet("{id:int}")]
         public async Task<ActionResult<Delivery>> GetDelivery(int id)
         {
@@ -33,13 +32,17 @@ namespace Floristeria.API.Controllers
 
             if (delivery == null)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "La entrega no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return Ok(delivery);
         }
 
-        // POST: api/deliveries
         [HttpPost]
         public async Task<ActionResult<Delivery>> CreateDelivery(
             CreateDeliveryDto dto)
@@ -48,14 +51,21 @@ namespace Floristeria.API.Controllers
 
             if (!result.Success)
             {
-                return BadRequest(result.Message);
+                return result.ErrorType switch
+                {
+                    ServiceErrorType.NotFound => NotFound(result),
+                    ServiceErrorType.Conflict => Conflict(result),
+                    _ => BadRequest(result)
+                };
             }
 
             if (result.Data is not Delivery createdDelivery)
             {
-                return StatusCode(
-                    500,
-                    "No se pudo recuperar la entrega creada.");
+                return StatusCode(500, new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se pudo recuperar la entrega creada."
+                });
             }
 
             return CreatedAtAction(
@@ -72,30 +82,62 @@ namespace Floristeria.API.Controllers
                 });
         }
 
-        // PUT: api/deliveries/1
         [HttpPut("{id:int}")]
         public async Task<IActionResult> UpdateDelivery(
             int id, UpdateDeliveryDto dto)
         {
+            var delivery = await _deliveryService.GetByIdAsync(id);
+
+            if (delivery == null)
+            {
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "La entrega no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
+            }
+
             var updated = await _deliveryService.UpdateAsync(id, dto);
 
             if (!updated)
             {
-                return NotFound();
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se puede actualizar la entrega debido a su estado actual o al estado del pedido.",
+                    ErrorType = ServiceErrorType.Conflict
+                });
             }
 
             return NoContent();
         }
 
-        // DELETE: api/deliveries/1
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteDelivery(int id)
         {
+            var delivery = await _deliveryService.GetByIdAsync(id);
+
+            if (delivery == null)
+            {
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "La entrega no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
+            }
+
             var deleted = await _deliveryService.DeleteAsync(id);
 
             if (!deleted)
             {
-                return NotFound();
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se puede eliminar la entrega debido a su estado actual.",
+                    ErrorType = ServiceErrorType.Conflict
+                });
             }
 
             return NoContent();

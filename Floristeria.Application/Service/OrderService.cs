@@ -32,7 +32,9 @@ namespace Floristeria.Application.Service
 
             if (!customerExists)
             {
-                return CreateErrorResult("El cliente no existe.");
+                return CreateErrorResult(
+                    "El cliente no existe.",
+                    ServiceErrorType.NotFound);
             }
 
             if (dto.OrderDetails == null || dto.OrderDetails.Count == 0)
@@ -75,19 +77,22 @@ namespace Floristeria.Application.Service
                     item.ProductId, out var product))
                 {
                     return CreateErrorResult(
-                        $"El producto {item.ProductId} no existe.");
+                        $"El producto {item.ProductId} no existe.",
+                        ServiceErrorType.NotFound);
                 }
 
                 if (!product.IsAvailable)
                 {
                     return CreateErrorResult(
-                        $"El producto {product.Name} no está disponible.");
+                        $"El producto {product.Name} no está disponible.",
+                        ServiceErrorType.Conflict);
                 }
 
                 if (product.Stock < item.Quantity)
                 {
                     return CreateErrorResult(
-                        $"Stock insuficiente para {product.Name}.");
+                        $"Stock insuficiente para {product.Name}.",
+                        ServiceErrorType.Conflict);
                 }
 
                 var subtotal = product.Price * item.Quantity;
@@ -112,7 +117,9 @@ namespace Floristeria.Application.Service
             }
             catch (InvalidOperationException ex)
             {
-                return CreateErrorResult(ex.Message);
+                return CreateErrorResult(
+                    ex.Message,
+                    ServiceErrorType.Conflict);
             }
         }
 

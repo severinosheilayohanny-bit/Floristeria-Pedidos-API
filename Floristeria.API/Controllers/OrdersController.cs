@@ -1,4 +1,5 @@
 ﻿using Floristeria.Application.Contract;
+using Floristeria.Application.Core;
 using Floristeria.Application.Dtos.Order;
 using Floristeria.Domain.Entities;
 using Floristeria.Infrastructure.Interfaces;
@@ -22,7 +23,6 @@ namespace Floristeria.API.Controllers
             _orderSummaryRepository = orderSummaryRepository;
         }
 
-        // GET: api/orders
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Order>>> GetOrders()
         {
@@ -31,7 +31,6 @@ namespace Floristeria.API.Controllers
             return Ok(orders);
         }
 
-        // GET: api/orders/summaries
         [HttpGet("summaries")]
         public async Task<ActionResult<IEnumerable<OrderSummaryModel>>> GetOrderSummaries()
         {
@@ -41,7 +40,6 @@ namespace Floristeria.API.Controllers
             return Ok(summaries);
         }
 
-        // GET: api/orders/1
         [HttpGet("{id:int}")]
         public async Task<ActionResult<Order>> GetOrder(int id)
         {
@@ -49,13 +47,17 @@ namespace Floristeria.API.Controllers
 
             if (order == null)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El pedido no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return Ok(order);
         }
 
-        // POST: api/orders
         [HttpPost]
         public async Task<ActionResult<Order>> CreateOrder(
             CreateOrderDto dto)
@@ -64,14 +66,21 @@ namespace Floristeria.API.Controllers
 
             if (!result.Success)
             {
-                return BadRequest(result.Message);
+                return result.ErrorType switch
+                {
+                    ServiceErrorType.NotFound => NotFound(result),
+                    ServiceErrorType.Conflict => Conflict(result),
+                    _ => BadRequest(result)
+                };
             }
 
             if (result.Data is not Order createdOrder)
             {
-                return StatusCode(
-                    500,
-                    "No se pudo recuperar el pedido creado.");
+                return StatusCode(500, new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se pudo recuperar el pedido creado."
+                });
             }
 
             return CreatedAtAction(
@@ -87,30 +96,62 @@ namespace Floristeria.API.Controllers
                 });
         }
 
-        // PUT: api/orders/1
         [HttpPut("{id:int}")]
         public async Task<IActionResult> UpdateOrder(
             int id, UpdateOrderDto dto)
         {
+            var order = await _orderService.GetByIdAsync(id);
+
+            if (order == null)
+            {
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El pedido no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
+            }
+
             var updated = await _orderService.UpdateAsync(id, dto);
 
             if (!updated)
             {
-                return NotFound();
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se puede actualizar el pedido debido a su estado actual o a una entrega asociada.",
+                    ErrorType = ServiceErrorType.Conflict
+                });
             }
 
             return NoContent();
         }
 
-        // DELETE: api/orders/1
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteOrder(int id)
         {
+            var order = await _orderService.GetByIdAsync(id);
+
+            if (order == null)
+            {
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El pedido no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
+            }
+
             var deleted = await _orderService.DeleteAsync(id);
 
             if (!deleted)
             {
-                return NotFound();
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se puede eliminar el pedido debido a su estado actual o a una entrega asociada.",
+                    ErrorType = ServiceErrorType.Conflict
+                });
             }
 
             return NoContent();

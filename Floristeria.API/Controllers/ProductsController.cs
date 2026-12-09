@@ -1,4 +1,5 @@
 ﻿using Floristeria.Application.Contract;
+using Floristeria.Application.Core;
 using Floristeria.Application.Dtos.Product;
 using Floristeria.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -31,7 +32,12 @@ namespace Floristeria.API.Controllers
 
             if (product == null)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El producto no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return Ok(product);
@@ -57,7 +63,12 @@ namespace Floristeria.API.Controllers
 
             if (!updated)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se encontró el producto para actualizar.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return NoContent();
@@ -70,7 +81,12 @@ namespace Floristeria.API.Controllers
 
             if (!deleted)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se encontró el producto para eliminar.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return NoContent();

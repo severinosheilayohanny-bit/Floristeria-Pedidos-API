@@ -43,7 +43,8 @@ namespace Floristeria.Application.Service
             if (deliveryExists)
             {
                 return CreateErrorResult(
-                    "Este pedido ya tiene una entrega registrada.");
+                    "Este pedido ya tiene una entrega registrada.",
+                    ServiceErrorType.Conflict);
             }
 
             if (string.IsNullOrWhiteSpace(dto.Address))
@@ -71,7 +72,7 @@ namespace Floristeria.Application.Service
                 await _deliveryRepository.AddAsync(delivery);
 
             return CreateSuccessResult(
-    "Entrega creada correctamente.", createdDelivery);
+                "Entrega creada correctamente.", createdDelivery);
         }
 
         public async Task<bool> UpdateAsync(

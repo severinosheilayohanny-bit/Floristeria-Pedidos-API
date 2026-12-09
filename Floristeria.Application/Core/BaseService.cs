@@ -10,6 +10,7 @@
                 Message = message
             };
         }
+
         public abstract Task<bool> DeleteAsync(int id);
 
         public ServiceResult CreateSuccessResult(
@@ -23,10 +24,18 @@
 
         public ServiceResult CreateErrorResult(string message)
         {
+            return CreateErrorResult(
+                message, ServiceErrorType.Validation);
+        }
+
+        public ServiceResult CreateErrorResult(
+            string message, ServiceErrorType errorType)
+        {
             return new ServiceResult
             {
                 Success = false,
-                Message = message
+                Message = message,
+                ErrorType = errorType
             };
         }
     }
