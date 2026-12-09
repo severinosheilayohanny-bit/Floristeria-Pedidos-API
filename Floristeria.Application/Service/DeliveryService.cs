@@ -32,7 +32,8 @@ namespace Floristeria.Application.Service
 
             if (!orderExists)
             {
-                return CreateErrorResult("El pedido no existe.");
+                return CreateErrorResult(
+                    "El pedido no existe o está cancelado.");
             }
 
             var deliveryExists =
@@ -78,7 +79,9 @@ namespace Floristeria.Application.Service
         {
             var delivery = await _deliveryRepository.GetByIdAsync(id);
 
-            if (delivery == null)
+            if (delivery == null ||
+                delivery.Status == "Delivered" ||
+                delivery.Status == "Cancelled")
             {
                 return false;
             }

@@ -33,7 +33,8 @@ namespace Floristeria.Infrastructure.Repositories
         public async Task<bool> OrderExistsAsync(int orderId)
         {
             return await _context.Orders
-                .AnyAsync(o => o.Id == orderId);
+                .AnyAsync(o => o.Id == orderId &&
+                    o.Status != "Cancelled");
         }
 
         public async Task<bool> DeliveryExistsForOrderAsync(int orderId)
@@ -73,7 +74,8 @@ namespace Floristeria.Infrastructure.Repositories
         {
             var delivery = await _context.Deliveries.FindAsync(id);
 
-            if (delivery == null)
+            if (delivery == null ||
+                delivery.Status == "Delivered")
             {
                 return false;
             }

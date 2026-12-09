@@ -65,6 +65,12 @@ namespace Floristeria.Application.Service
 
             foreach (var item in dto.OrderDetails)
             {
+                if (item.Quantity <= 0)
+                {
+                    return CreateErrorResult(
+                        "La cantidad del producto debe ser mayor que cero.");
+                }
+
                 if (!products.TryGetValue(
                     item.ProductId, out var product))
                 {
@@ -97,10 +103,17 @@ namespace Floristeria.Application.Service
                 order.Total += subtotal;
             }
 
-            var createdOrder = await _orderRepository.AddAsync(order);
+            try
+            {
+                var createdOrder = await _orderRepository.AddAsync(order);
 
-            return CreateSuccessResult(
-    "Pedido creado correctamente.", createdOrder);
+                return CreateSuccessResult(
+                    "Pedido creado correctamente.", createdOrder);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return CreateErrorResult(ex.Message);
+            }
         }
 
         public async Task<bool> UpdateAsync(
