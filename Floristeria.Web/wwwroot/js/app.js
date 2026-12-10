@@ -96,6 +96,7 @@ function getStatusBadge(status) {
 
     const statuses = {
         pending: "Pendiente",
+        confirmed: "Confirmado",
         completed: "Completado",
         cancelled: "Cancelado",
         delivered: "Entregado",
@@ -330,6 +331,9 @@ function navigateTo(page) {
 
     } else if (page === "customers") {
         renderCustomers();
+
+    } else if (page === "orders") {
+        renderOrders();
 
     } else {
         renderModule(page);
