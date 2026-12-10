@@ -29,10 +29,10 @@ namespace Floristeria.Application.Service
         {
             var customer = new Customer
             {
-                Name = dto.Name,
-                Email = dto.Email,
-                Phone = dto.Phone,
-                Address = dto.Address
+                Name = dto.Name.Trim(),
+                Email = dto.Email.Trim().ToLowerInvariant(),
+                Phone = dto.Phone.Trim(),
+                Address = NormalizeAddress(dto.Address)
             };
 
             return await _customerRepository.AddAsync(customer);
@@ -48,10 +48,10 @@ namespace Floristeria.Application.Service
                 return false;
             }
 
-            customer.Name = dto.Name;
-            customer.Email = dto.Email;
-            customer.Phone = dto.Phone;
-            customer.Address = dto.Address;
+            customer.Name = dto.Name.Trim();
+            customer.Email = dto.Email.Trim().ToLowerInvariant();
+            customer.Phone = dto.Phone.Trim();
+            customer.Address = NormalizeAddress(dto.Address);
 
             return await _customerRepository.UpdateAsync(customer);
         }
@@ -59,6 +59,13 @@ namespace Floristeria.Application.Service
         public override async Task<bool> DeleteAsync(int id)
         {
             return await _customerRepository.DeleteAsync(id);
+        }
+
+        private static string? NormalizeAddress(string? address)
+        {
+            return string.IsNullOrWhiteSpace(address)
+                ? null
+                : address.Trim();
         }
     }
 }

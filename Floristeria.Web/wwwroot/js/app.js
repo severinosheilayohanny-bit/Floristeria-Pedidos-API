@@ -47,6 +47,7 @@ function refreshIcons() {
 function escapeHtml(value) {
     const element = document.createElement("div");
     element.textContent = String(value ?? "");
+
     return element.innerHTML;
 }
 
@@ -104,7 +105,8 @@ function getStatusBadge(status) {
         unavailable: "No disponible"
     };
 
-    const label = statuses[normalizedStatus] || status || "Sin estado";
+    const label =
+        statuses[normalizedStatus] || status || "Sin estado";
 
     const cssClass = Object.hasOwn(statuses, normalizedStatus)
         ? `status-${normalizedStatus}`
@@ -127,7 +129,9 @@ function showToast(message, type = "info") {
         info: "info"
     };
 
-    const safeType = Object.hasOwn(icons, type) ? type : "info";
+    const safeType = Object.hasOwn(icons, type)
+        ? type
+        : "info";
 
     const toast = document.createElement("div");
 
@@ -279,8 +283,10 @@ function renderModule(page) {
                 <button class="button button-secondary"
                         data-page="dashboard"
                         style="margin-top: 20px;">
+
                     <i data-lucide="arrow-left"></i>
                     Volver al inicio
+
                 </button>
 
             </div>
@@ -291,6 +297,10 @@ function renderModule(page) {
 
 function navigateTo(page) {
     if (!Object.hasOwn(pages, page)) {
+        return;
+    }
+
+    if (document.querySelector(".modal-overlay")) {
         return;
     }
 
@@ -314,8 +324,13 @@ function navigateTo(page) {
     if (page === "dashboard") {
         pageContent.innerHTML = dashboardTemplate;
         loadDashboard();
+
     } else if (page === "products") {
         renderProducts();
+
+    } else if (page === "customers") {
+        renderCustomers();
+
     } else {
         renderModule(page);
     }

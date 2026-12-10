@@ -77,19 +77,31 @@ namespace Floristeria.API.Controllers
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteCustomer(int id)
         {
-            var deleted = await _customerService.DeleteAsync(id);
-
-            if (!deleted)
+            try
             {
-                return NotFound(new ServiceResult
+                var deleted = await _customerService.DeleteAsync(id);
+
+                if (!deleted)
+                {
+                    return NotFound(new ServiceResult
+                    {
+                        Success = false,
+                        Message = "No se encontró el cliente para eliminar.",
+                        ErrorType = ServiceErrorType.NotFound
+                    });
+                }
+
+                return NoContent();
+            }
+            catch (InvalidOperationException)
+            {
+                return Conflict(new ServiceResult
                 {
                     Success = false,
-                    Message = "No se encontró el cliente para eliminar.",
-                    ErrorType = ServiceErrorType.NotFound
+                    Message = "No se pudo eliminar el cliente. Puede tener pedidos asociados.",
+                    ErrorType = ServiceErrorType.Conflict
                 });
             }
-
-            return NoContent();
         }
     }
 }

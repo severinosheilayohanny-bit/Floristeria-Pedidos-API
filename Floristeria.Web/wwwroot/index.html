@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/customers.css?v=1">
 </head>
 <body>
 
@@ -85,7 +86,9 @@
                             aria-label="Abrir menú"
                             aria-controls="sidebar"
                             aria-expanded="false">
+
                         <i data-lucide="menu"></i>
+
                     </button>
 
                     <div>
@@ -117,7 +120,10 @@
                 <div class="welcome-banner">
 
                     <div class="welcome-text">
-                        <span class="welcome-label">TU ESPACIO FLORAL</span>
+
+                        <span class="welcome-label">
+                            TU ESPACIO FLORAL
+                        </span>
 
                         <h2>¡Bienvenida a Floralia!</h2>
 
@@ -125,6 +131,7 @@
                             Gestiona tus productos, clientes, pedidos
                             y entregas desde un solo lugar.
                         </p>
+
                     </div>
 
                     <div class="welcome-decoration" aria-hidden="true">
@@ -144,6 +151,7 @@
                         <div class="stat-icon pink">
                             <i data-lucide="flower"></i>
                         </div>
+
                         <div class="stat-info">
                             <p>Productos</p>
                             <h3 id="totalProducts">—</h3>
@@ -155,6 +163,7 @@
                         <div class="stat-icon green">
                             <i data-lucide="users"></i>
                         </div>
+
                         <div class="stat-info">
                             <p>Clientes</p>
                             <h3 id="totalCustomers">—</h3>
@@ -166,6 +175,7 @@
                         <div class="stat-icon pink">
                             <i data-lucide="shopping-bag"></i>
                         </div>
+
                         <div class="stat-info">
                             <p>Pedidos</p>
                             <h3 id="totalOrders">—</h3>
@@ -177,6 +187,7 @@
                         <div class="stat-icon green">
                             <i data-lucide="truck"></i>
                         </div>
+
                         <div class="stat-info">
                             <p>Entregas</p>
                             <h3 id="totalDeliveries">—</h3>
@@ -189,6 +200,7 @@
                 <section class="content-card">
 
                     <div class="card-header">
+
                         <div>
                             <h2>Pedidos recientes</h2>
                             <p>Últimos movimientos de tu floristería.</p>
@@ -196,14 +208,18 @@
 
                         <button class="button button-secondary"
                                 data-page="orders">
+
                             Ver todos
                             <i data-lucide="arrow-right"></i>
+
                         </button>
+
                     </div>
 
                     <div class="table-container">
 
                         <table>
+
                             <thead>
                                 <tr>
                                     <th>Pedido</th>
@@ -221,6 +237,7 @@
                                     </td>
                                 </tr>
                             </tbody>
+
                         </table>
 
                     </div>
@@ -244,7 +261,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="js/api.js?v=2"></script>
     <script src="js/products.js?v=3"></script>
-    <script src="js/app.js?v=2"></script>
+    <script src="js/customers.js?v=1"></script>
+    <script src="js/app.js?v=3"></script>
 
 </body>
 </html>
