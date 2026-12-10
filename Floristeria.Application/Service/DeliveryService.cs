@@ -68,11 +68,20 @@ namespace Floristeria.Application.Service
                 DeliveredDate = null
             };
 
-            var createdDelivery =
-                await _deliveryRepository.AddAsync(delivery);
+            try
+            {
+                var createdDelivery =
+                    await _deliveryRepository.AddAsync(delivery);
 
-            return CreateSuccessResult(
-                "Entrega creada correctamente.", createdDelivery);
+                return CreateSuccessResult(
+                    "Entrega creada correctamente.", createdDelivery);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return CreateErrorResult(
+                    ex.Message,
+                    ServiceErrorType.Conflict);
+            }
         }
 
         public async Task<bool> UpdateAsync(
@@ -87,17 +96,41 @@ namespace Floristeria.Application.Service
                 return false;
             }
 
+            if (dto.Address != null)
+            {
+                if (string.IsNullOrWhiteSpace(dto.Address))
+                {
+                    return false;
+                }
+
+                var address = dto.Address.Trim();
+
+                if (address != delivery.Address &&
+                    delivery.Status != "Pending")
+                {
+                    return false;
+                }
+
+                delivery.Address = address;
+            }
+
+            if (dto.ScheduledDate.HasValue &&
+                dto.ScheduledDate.Value != delivery.ScheduledDate)
+            {
+                if (delivery.Status != "Pending" ||
+                    dto.ScheduledDate.Value <= DateTime.UtcNow)
+                {
+                    return false;
+                }
+
+                delivery.ScheduledDate = dto.ScheduledDate.Value;
+            }
+
             delivery.Status = dto.Status;
 
-            if (dto.Status == "Delivered")
-            {
-                delivery.DeliveredDate =
-                    delivery.DeliveredDate ?? DateTime.UtcNow;
-            }
-            else
-            {
-                delivery.DeliveredDate = null;
-            }
+            delivery.DeliveredDate = dto.Status == "Delivered"
+                ? DateTime.UtcNow
+                : null;
 
             return await _deliveryRepository.UpdateAsync(delivery);
         }

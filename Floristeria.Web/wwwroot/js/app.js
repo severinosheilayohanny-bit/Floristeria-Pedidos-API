@@ -45,10 +45,12 @@ function refreshIcons() {
 }
 
 function escapeHtml(value) {
-    const element = document.createElement("div");
-    element.textContent = String(value ?? "");
-
-    return element.innerHTML;
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 }
 
 function formatCurrency(value) {
@@ -106,8 +108,9 @@ function getStatusBadge(status) {
         unavailable: "No disponible"
     };
 
-    const label =
-        statuses[normalizedStatus] || status || "Sin estado";
+    const label = Object.hasOwn(statuses, normalizedStatus)
+        ? statuses[normalizedStatus]
+        : status || "Sin estado";
 
     const cssClass = Object.hasOwn(statuses, normalizedStatus)
         ? `status-${normalizedStatus}`
@@ -254,48 +257,6 @@ function renderRecentOrders(orders, customers) {
     }).join("");
 }
 
-function renderModule(page) {
-    const module = pages[page];
-
-    pageContent.innerHTML = `
-        <section class="content-card">
-
-            <div class="card-header">
-                <div>
-                    <h2>${module.title}</h2>
-                    <p>${module.subtitle}</p>
-                </div>
-            </div>
-
-            <div class="empty-state">
-
-                <div class="stat-icon green"
-                     style="margin: 0 auto 20px;">
-                    <i data-lucide="${module.icon}"></i>
-                </div>
-
-                <h3>Módulo en preparación</h3>
-
-                <p style="margin-top: 10px;">
-                    Próximamente podrás gestionar
-                    ${module.title.toLowerCase()} desde aquí.
-                </p>
-
-                <button class="button button-secondary"
-                        data-page="dashboard"
-                        style="margin-top: 20px;">
-
-                    <i data-lucide="arrow-left"></i>
-                    Volver al inicio
-
-                </button>
-
-            </div>
-
-        </section>
-    `;
-}
-
 function navigateTo(page) {
     if (!Object.hasOwn(pages, page)) {
         return;
@@ -335,8 +296,8 @@ function navigateTo(page) {
     } else if (page === "orders") {
         renderOrders();
 
-    } else {
-        renderModule(page);
+    } else if (page === "deliveries") {
+        renderDeliveries();
     }
 
     closeSidebar();
