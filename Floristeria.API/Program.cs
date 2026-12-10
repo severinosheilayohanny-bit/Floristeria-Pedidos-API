@@ -60,6 +60,8 @@ app.UseHttpsRedirection();
 
 app.UseCors("FloraliaPolicy");
 
+app.UseStaticFiles();
+
 app.UseAuthorization();
 
 app.MapControllers();

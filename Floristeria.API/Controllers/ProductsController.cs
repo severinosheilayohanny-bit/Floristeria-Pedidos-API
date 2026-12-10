@@ -77,15 +77,27 @@ namespace Floristeria.API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProduct(int id)
         {
-            var deleted = await _productService.DeleteAsync(id);
+            var product = await _productService.GetByIdAsync(id);
 
-            if (!deleted)
+            if (product == null)
             {
                 return NotFound(new ServiceResult
                 {
                     Success = false,
-                    Message = "No se encontró el producto para eliminar.",
+                    Message = "El producto no existe.",
                     ErrorType = ServiceErrorType.NotFound
+                });
+            }
+
+            var deleted = await _productService.DeleteAsync(id);
+
+            if (!deleted)
+            {
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se puede eliminar el producto porque está asociado a pedidos. Puedes marcarlo como no disponible.",
+                    ErrorType = ServiceErrorType.Conflict
                 });
             }
 

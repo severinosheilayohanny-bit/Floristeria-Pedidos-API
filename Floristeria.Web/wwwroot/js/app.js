@@ -314,6 +314,8 @@ function navigateTo(page) {
     if (page === "dashboard") {
         pageContent.innerHTML = dashboardTemplate;
         loadDashboard();
+    } else if (page === "products") {
+        renderProducts();
     } else {
         renderModule(page);
     }

@@ -59,6 +59,12 @@ namespace Floristeria.Infrastructure.Repositories
             if (product == null)
                 return false;
 
+            var hasOrders = await _context.Set<OrderDetail>()
+                .AnyAsync(detail => detail.ProductId == id);
+
+            if (hasOrders)
+                return false;
+
             _context.Products.Remove(product);
             await _context.SaveChangesAsync();
 

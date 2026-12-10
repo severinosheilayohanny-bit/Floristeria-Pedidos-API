@@ -122,3 +122,50 @@ const api = {
             apiRequest(`/Deliveries/${id}`, "DELETE")
     }
 };
+
+async function uploadProductImage(file) {
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    let response;
+
+    try {
+        response = await fetch(
+            `${API_BASE_URL}/Images/products`,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+    } catch {
+        throw new Error(
+            "No se pudo conectar con el servidor."
+        );
+    }
+
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+        throw new Error(
+            result?.message ||
+            "No se pudo subir la fotografía."
+        );
+    }
+
+    if (!result?.imageUrl) {
+        throw new Error(
+            "El servidor no devolvió la ruta de la fotografía."
+        );
+    }
+
+    return result.imageUrl;
+}
+
+function getProductImageUrl(imageUrl) {
+    if (!imageUrl) return "";
+
+    const serverUrl = new URL(API_BASE_URL).origin;
+
+    return `${serverUrl}${imageUrl}`;
+}
