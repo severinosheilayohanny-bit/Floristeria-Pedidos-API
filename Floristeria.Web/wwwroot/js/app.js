@@ -124,7 +124,8 @@ function getStatusBadge(status) {
 }
 
 function showToast(message, type = "info") {
-    const container = document.getElementById("toastContainer");
+    const container =
+        document.getElementById("toastContainer");
 
     const icons = {
         success: "check-circle",
@@ -167,97 +168,7 @@ function closeSidebar() {
     menuToggle.setAttribute("aria-expanded", "false");
 }
 
-async function loadDashboard() {
-    try {
-        const [products, customers, orders, deliveries] =
-            await Promise.all([
-                api.products.getAll(),
-                api.customers.getAll(),
-                api.orders.getAll(),
-                api.deliveries.getAll()
-            ]);
-
-        if (currentPage !== "dashboard") {
-            return;
-        }
-
-        document.getElementById("totalProducts").textContent =
-            products.length;
-
-        document.getElementById("totalCustomers").textContent =
-            customers.length;
-
-        document.getElementById("totalOrders").textContent =
-            orders.length;
-
-        document.getElementById("totalDeliveries").textContent =
-            deliveries.length;
-
-        renderRecentOrders(orders, customers);
-
-    } catch (error) {
-        if (currentPage !== "dashboard") {
-            return;
-        }
-
-        document.getElementById("recentOrders").innerHTML = `
-            <tr>
-                <td colspan="5" class="empty-state">
-                    No se pudieron cargar los pedidos.
-                </td>
-            </tr>
-        `;
-
-        showToast(error.message, "error");
-    }
-}
-
-function renderRecentOrders(orders, customers) {
-    const tableBody = document.getElementById("recentOrders");
-
-    const recentOrders = [...orders]
-        .sort((first, second) =>
-            new Date(second.orderDate) - new Date(first.orderDate)
-        )
-        .slice(0, 5);
-
-    if (recentOrders.length === 0) {
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="5" class="empty-state">
-                    Todavía no hay pedidos registrados.
-                </td>
-            </tr>
-        `;
-
-        return;
-    }
-
-    tableBody.innerHTML = recentOrders.map(order => {
-        const customer = customers.find(
-            item => item.id === order.customerId
-        );
-
-        const customerName =
-            customer?.name ||
-            customer?.fullName ||
-            order.customer?.name ||
-            order.customer?.fullName ||
-            `Cliente #${order.customerId}`;
-
-        return `
-            <tr>
-                <td>#${escapeHtml(order.id)}</td>
-                <td>${escapeHtml(customerName)}</td>
-                <td>${formatDate(order.orderDate)}</td>
-                <td>${formatCurrency(order.total)}</td>
-                <td>${getStatusBadge(order.status)}</td>
-            </tr>
-        `;
-    }).join("");
-}
-
-function navigateTo(page) {
+async function navigateTo(page) {
     if (!Object.hasOwn(pages, page)) {
         return;
     }
@@ -283,37 +194,63 @@ function navigateTo(page) {
         }
     });
 
-    if (page === "dashboard") {
-        pageContent.innerHTML = dashboardTemplate;
-        loadDashboard();
-
-    } else if (page === "products") {
-        renderProducts();
-
-    } else if (page === "customers") {
-        renderCustomers();
-
-    } else if (page === "orders") {
-        renderOrders();
-
-    } else if (page === "deliveries") {
-        renderDeliveries();
-    }
-
     closeSidebar();
-    refreshIcons();
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
+    if (page === "dashboard") {
+        renderDashboard();
+
+    } else if (page === "products") {
+        await renderProducts();
+
+    } else if (page === "customers") {
+        await renderCustomers();
+
+    } else if (page === "orders") {
+        await renderOrders();
+
+    } else if (page === "deliveries") {
+        await renderDeliveries();
+    }
+
+    refreshIcons();
 }
 
-document.addEventListener("click", event => {
-    const navigationButton = event.target.closest("[data-page]");
+document.addEventListener("click", async event => {
+    const navigationButton =
+        event.target.closest("[data-page]");
 
     if (navigationButton) {
-        navigateTo(navigationButton.dataset.page);
+        await navigateTo(navigationButton.dataset.page);
+        return;
+    }
+
+    const dashboardAction =
+        event.target.closest("[data-dashboard-action]");
+
+    if (dashboardAction) {
+        await executeDashboardAction(
+            dashboardAction.dataset.dashboardAction
+        );
+
+        return;
+    }
+
+    const refreshButton =
+        event.target.closest("[data-dashboard-refresh]");
+
+    if (refreshButton && currentPage === "dashboard") {
+        refreshButton.disabled = true;
+
+        try {
+            await loadDashboard();
+        } finally {
+            refreshButton.disabled = false;
+        }
     }
 });
 

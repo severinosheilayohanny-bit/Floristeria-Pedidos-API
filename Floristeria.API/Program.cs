@@ -50,17 +50,30 @@ builder.Services.AddScoped<IOrderSummaryRepository, OrderRepository>();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
 app.UseHttpsRedirection();
 
 app.UseCors("FloraliaPolicy");
 
 app.UseStaticFiles();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/swagger/v1/swagger.json",
+            "Floralia API v1"
+        );
+
+        options.DocumentTitle = "Floralia | Documentación de la API";
+
+        options.InjectStylesheet("/css/swagger.css?v=1");
+
+        options.InjectJavascript("/js/swagger-branding.js?v=1");
+    });
+}
 
 app.UseAuthorization();
 
