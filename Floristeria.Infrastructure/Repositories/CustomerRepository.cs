@@ -1,4 +1,5 @@
-﻿using Floristeria.Domain.Entities;
+﻿using System.Data;
+using Floristeria.Domain.Entities;
 using Floristeria.Domain.Interfaces;
 using Floristeria.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,7 @@ namespace Floristeria.Infrastructure.Repositories
         {
             return await _context.Customers
                 .AsNoTracking()
+                .OrderBy(c => c.Name)
                 .ToListAsync();
         }
 
@@ -57,6 +59,10 @@ namespace Floristeria.Infrastructure.Repositories
 
         public async Task<bool> DeleteAsync(int id)
         {
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
             var customer = await _context.Customers.FindAsync(id);
 
             if (customer == null)
@@ -64,9 +70,20 @@ namespace Floristeria.Infrastructure.Repositories
                 return false;
             }
 
+            var hasOrders = await _context.Orders
+                .AnyAsync(o => o.CustomerId == id);
+
+            if (hasOrders)
+            {
+                throw new InvalidOperationException(
+                    "No se puede eliminar este cliente porque tiene pedidos asociados.");
+            }
+
             _context.Customers.Remove(customer);
 
             await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
 
             return true;
         }

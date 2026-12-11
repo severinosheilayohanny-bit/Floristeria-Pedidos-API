@@ -1,4 +1,5 @@
 ﻿using Floristeria.Application.Contract;
+using Floristeria.Application.Core;
 using Floristeria.Application.Dtos.Product;
 using Floristeria.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -31,7 +32,12 @@ namespace Floristeria.API.Controllers
 
             if (product == null)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El producto no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return Ok(product);
@@ -57,7 +63,12 @@ namespace Floristeria.API.Controllers
 
             if (!updated)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se encontró el producto para actualizar.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return NoContent();
@@ -66,11 +77,28 @@ namespace Floristeria.API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProduct(int id)
         {
+            var product = await _productService.GetByIdAsync(id);
+
+            if (product == null)
+            {
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El producto no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
+            }
+
             var deleted = await _productService.DeleteAsync(id);
 
             if (!deleted)
             {
-                return NotFound();
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se puede eliminar el producto porque está asociado a pedidos. Puedes marcarlo como no disponible.",
+                    ErrorType = ServiceErrorType.Conflict
+                });
             }
 
             return NoContent();

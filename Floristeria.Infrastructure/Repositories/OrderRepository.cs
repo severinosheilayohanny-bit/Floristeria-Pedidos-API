@@ -4,6 +4,7 @@ using Floristeria.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 using Floristeria.Infrastructure.Models;
 using Floristeria.Infrastructure.Interfaces;
+using System.Data;
 
 namespace Floristeria.Infrastructure.Repositories
 {
@@ -69,32 +70,99 @@ namespace Floristeria.Infrastructure.Repositories
 
         public async Task<Order> AddAsync(Order order)
         {
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
+            foreach (var detail in order.OrderDetails.OrderBy(d => d.ProductId))
+            {
+                var product = await _context.Products
+                    .FindAsync(detail.ProductId);
+
+                if (product == null ||
+                    !product.IsAvailable ||
+                    detail.Quantity <= 0 ||
+                    product.Stock < detail.Quantity)
+                {
+                    throw new InvalidOperationException(
+                        "El producto no está disponible o tiene stock insuficiente.");
+                }
+
+                product.Stock -= detail.Quantity;
+            }
+
+            order.IsStockDeducted = true;
+
             _context.Orders.Add(order);
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return order;
         }
-
         public async Task<bool> UpdateAsync(Order order)
         {
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
             var existingOrder = await _context.Orders
-                .FindAsync(order.Id);
+                .Include(o => o.OrderDetails)
+                .FirstOrDefaultAsync(o => o.Id == order.Id);
 
             if (existingOrder == null)
             {
                 return false;
             }
 
+            if (existingOrder.Status == "Cancelled" ||
+                existingOrder.Status == "Completed")
+            {
+                return false;
+            }
+
+            if (order.Status == "Cancelled")
+            {
+                var hasActiveDelivery = await _context.Deliveries
+                    .AnyAsync(d => d.OrderId == order.Id &&
+                        d.Status != "Cancelled");
+
+                if (hasActiveDelivery)
+                {
+                    return false;
+                }
+
+                if (existingOrder.IsStockDeducted)
+                {
+                    foreach (var detail in existingOrder.OrderDetails
+                        .OrderBy(d => d.ProductId))
+                    {
+                        var product = await _context.Products
+                            .FindAsync(detail.ProductId);
+
+                        if (product != null)
+                        {
+                            product.Stock += detail.Quantity;
+                        }
+                    }
+
+                    existingOrder.IsStockDeducted = false;
+                }
+            }
+
             existingOrder.Status = order.Status;
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return true;
         }
-
         public async Task<bool> DeleteAsync(int id)
         {
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
             var order = await _context.Orders
                 .Include(o => o.OrderDetails)
                 .FirstOrDefaultAsync(o => o.Id == id);
@@ -104,10 +172,40 @@ namespace Floristeria.Infrastructure.Repositories
                 return false;
             }
 
+            if (order.Status != "Pending" &&
+                order.Status != "Cancelled")
+            {
+                return false;
+            }
+
+            var hasDelivery = await _context.Deliveries
+                .AnyAsync(d => d.OrderId == id);
+
+            if (hasDelivery)
+            {
+                return false;
+            }
+
+            if (order.IsStockDeducted)
+            {
+                foreach (var detail in order.OrderDetails
+                    .OrderBy(d => d.ProductId))
+                {
+                    var product = await _context.Products
+                        .FindAsync(detail.ProductId);
+
+                    if (product != null)
+                    {
+                        product.Stock += detail.Quantity;
+                    }
+                }
+            }
+
             _context.OrderDetails.RemoveRange(order.OrderDetails);
             _context.Orders.Remove(order);
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return true;
         }

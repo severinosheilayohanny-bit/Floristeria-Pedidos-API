@@ -18,6 +18,7 @@ namespace Floristeria.Domain.Entities
 
         [Column(TypeName = "decimal(18,2)")]
         public decimal Total { get; set; }
+        public bool IsStockDeducted { get; set; }
 
         // Relación con el cliente
         [ForeignKey(nameof(CustomerId))]

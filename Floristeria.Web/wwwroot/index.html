@@ -1,0 +1,553 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Floralia - Sistema de gestión de pedidos para floristerías">
+    <meta name="theme-color" content="#EBC5CF">
+
+    <title>Floralia | Sistema de gestión</title>
+
+    <link rel="icon" type="image/png" href="images/branding/favicon.png?v=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/customers.css?v=1">
+    <link rel="stylesheet" href="css/orders.css?v=1">
+    <link rel="stylesheet" href="css/deliveries.css?v=1">
+    <link rel="stylesheet" href="css/branding.css?v=1">
+    <link rel="stylesheet" href="css/dashboard.css?v=1">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <img class="brand-logo"
+                     src="images/branding/floralia-logo.png"
+                     alt="Floralia. Cada flor cuenta una historia.">
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="menu-label">MENÚ PRINCIPAL</p>
+
+            <nav class="navigation">
+
+                <button class="nav-link active" data-page="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Inicio</span>
+                </button>
+
+                <button class="nav-link" data-page="products">
+                    <i data-lucide="flower"></i>
+                    <span>Productos</span>
+                </button>
+
+                <button class="nav-link" data-page="customers">
+                    <i data-lucide="users"></i>
+                    <span>Clientes</span>
+                </button>
+
+                <button class="nav-link" data-page="orders">
+                    <i data-lucide="shopping-bag"></i>
+                    <span>Pedidos</span>
+                </button>
+
+                <button class="nav-link" data-page="deliveries">
+                    <i data-lucide="truck"></i>
+                    <span>Entregas</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-divider"></div>
+
+                <i data-lucide="heart"></i>
+
+                <p>Hecho para florecer.</p>
+                <small>Floralia &copy; 2026</small>
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Abrir menú"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Inicio</h2>
+                        <p id="pageSubtitle">Panel general de Floralia</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="current-date" id="currentDate"></div>
+
+                    <div class="user-profile">
+
+                        <div class="avatar">S</div>
+
+                        <div class="user-info">
+                            <strong>Sheila</strong>
+                            <small>Administración</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="page-content" id="pageContent">
+
+                <div class="welcome-banner">
+
+                    <div class="welcome-text">
+
+                        <span class="welcome-label">
+                            TU ESPACIO FLORAL
+                        </span>
+
+                        <h2>¡Bienvenida a Floralia!</h2>
+
+                        <p>
+                            Gestiona tus productos, clientes, pedidos
+                            y entregas desde un solo lugar.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-decoration" aria-hidden="true">
+                        <img class="welcome-isotipo"
+                             src="images/branding/floralia-isotipo.png"
+                             alt="">
+                    </div>
+
+                </div>
+
+                <div class="dashboard-heading-row">
+
+                    <div class="section-heading">
+                        <h2>Resumen general</h2>
+                        <p>Conoce el estado actual de tu floristería.</p>
+                    </div>
+
+                    <button class="button button-secondary dashboard-refresh-button"
+                            data-dashboard-refresh>
+
+                        <i data-lucide="refresh-cw"></i>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon pink">
+                            <i data-lucide="flower"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Productos</p>
+                            <h3 id="totalProducts">—</h3>
+                            <small>Productos registrados</small>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Clientes</p>
+                            <h3 id="totalCustomers">—</h3>
+                            <small>Clientes registrados</small>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon pink">
+                            <i data-lucide="shopping-bag"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Pedidos</p>
+                            <h3 id="totalOrders">—</h3>
+                            <small>Pedidos registrados</small>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">
+                            <i data-lucide="truck"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Entregas</p>
+                            <h3 id="totalDeliveries">—</h3>
+                            <small>Entregas registradas</small>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <h2>Resumen comercial</h2>
+                        <p>Consulta el movimiento comercial y operativo de tu negocio.</p>
+                    </div>
+
+                    <div class="dashboard-commercial-grid">
+
+                        <article class="dashboard-metric-card">
+
+                            <div class="dashboard-metric-top">
+
+                                <div class="stat-icon green">
+                                    <i data-lucide="badge-check"></i>
+                                </div>
+
+                                <p>Valor de pedidos completados</p>
+
+                            </div>
+
+                            <h3 id="completedOrderAmount">—</h3>
+
+                            <small id="completedOrderDescription">
+                                Pedidos completados
+                            </small>
+
+                        </article>
+
+                        <article class="dashboard-metric-card">
+
+                            <div class="dashboard-metric-top">
+
+                                <div class="stat-icon pink">
+                                    <i data-lucide="wallet"></i>
+                                </div>
+
+                                <p>Valor de pedidos activos</p>
+
+                            </div>
+
+                            <h3 id="activeOrderAmount">—</h3>
+
+                            <small id="activeOrderDescription">
+                                Pedidos pendientes o confirmados
+                            </small>
+
+                        </article>
+
+                        <article class="dashboard-metric-card">
+
+                            <div class="dashboard-metric-top">
+
+                                <div class="stat-icon amber">
+                                    <i data-lucide="package"></i>
+                                </div>
+
+                                <p>Productos con stock bajo</p>
+
+                            </div>
+
+                            <h3 id="lowStockCount">—</h3>
+
+                            <small>5 unidades o menos</small>
+
+                        </article>
+
+                        <article class="dashboard-metric-card">
+
+                            <div class="dashboard-metric-top">
+
+                                <div class="stat-icon lavender">
+                                    <i data-lucide="truck"></i>
+                                </div>
+
+                                <p>Entregas activas</p>
+
+                            </div>
+
+                            <h3 id="activeDeliveryCount">—</h3>
+
+                            <small>Pendientes y en camino</small>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <h2>Accesos rápidos</h2>
+                        <p>Realiza las operaciones más frecuentes en menos pasos.</p>
+                    </div>
+
+                    <div class="dashboard-quick-grid">
+
+                        <button class="dashboard-quick-action"
+                                data-dashboard-action="product">
+
+                            <div class="stat-icon pink">
+                                <i data-lucide="flower-2"></i>
+                            </div>
+
+                            <div>
+                                <strong>Nuevo producto</strong>
+                                <small>Ampliar catálogo</small>
+                            </div>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button class="dashboard-quick-action"
+                                data-dashboard-action="customer">
+
+                            <div class="stat-icon green">
+                                <i data-lucide="user-plus"></i>
+                            </div>
+
+                            <div>
+                                <strong>Nuevo cliente</strong>
+                                <small>Registrar contacto</small>
+                            </div>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button class="dashboard-quick-action"
+                                data-dashboard-action="order">
+
+                            <div class="stat-icon pink">
+                                <i data-lucide="shopping-bag"></i>
+                            </div>
+
+                            <div>
+                                <strong>Nuevo pedido</strong>
+                                <small>Registrar pedido</small>
+                            </div>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button class="dashboard-quick-action"
+                                data-dashboard-action="delivery">
+
+                            <div class="stat-icon green">
+                                <i data-lucide="truck"></i>
+                            </div>
+
+                            <div>
+                                <strong>Nueva entrega</strong>
+                                <small>Programar envío</small>
+                            </div>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-overview-grid">
+
+                    <section class="content-card dashboard-panel">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Estado de los pedidos</h2>
+                                <p>Distribución de tus pedidos por estado.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-panel-body"
+                             id="dashboardOrderStatus">
+
+                            <div class="dashboard-empty">
+                                <p>Cargando información...</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="content-card dashboard-panel">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Control de inventario</h2>
+                                <p>Productos que requieren atención.</p>
+                            </div>
+
+                            <button class="button button-secondary"
+                                    data-page="products">
+
+                                Ver catálogo
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="dashboard-panel-body"
+                             id="dashboardInventory">
+
+                            <div class="dashboard-empty">
+                                <p>Cargando inventario...</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <section class="content-card dashboard-panel dashboard-full-panel">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Próximas entregas</h2>
+                            <p>Envíos pendientes y en camino, ordenados por fecha.</p>
+                        </div>
+
+                        <button class="button button-secondary"
+                                data-page="deliveries">
+
+                            Ver entregas
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="dashboard-panel-body"
+                         id="dashboardDeliveries">
+
+                        <div class="dashboard-empty">
+                            <p>Cargando entregas...</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="content-card dashboard-recent-orders">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Pedidos recientes</h2>
+                            <p>Últimos movimientos de tu floristería.</p>
+                        </div>
+
+                        <button class="button button-secondary"
+                                data-page="orders">
+
+                            Ver todos
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentOrders">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        Cargando pedidos...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <footer class="main-footer">
+                <p>Floralia &copy; 2026</p>
+                <p>Cada flor cuenta una historia.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="toast-container"
+         id="toastContainer"
+         aria-live="polite"></div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/products.js?v=3"></script>
+    <script src="js/customers.js?v=1"></script>
+    <script src="js/orders.js?v=1"></script>
+    <script src="js/deliveries.js?v=1"></script>
+    <script src="js/dashboard.js?v=1"></script>
+    <script src="js/app.js?v=6"></script>
+
+</body>
+</html>

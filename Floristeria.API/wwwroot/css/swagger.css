@@ -1,0 +1,100 @@
+﻿body {
+    background: #F9F5F0;
+}
+
+.swagger-ui .topbar {
+    background: #EBC5CF;
+    border-bottom: 1px solid #D9B1BE;
+    padding: 12px 0;
+}
+
+    .swagger-ui .topbar .wrapper {
+        max-width: 1460px;
+    }
+
+    .swagger-ui .topbar .topbar-wrapper {
+        min-height: 76px;
+    }
+
+        .swagger-ui .topbar .topbar-wrapper .link {
+            max-width: 320px;
+            flex: 0 1 320px;
+        }
+
+            .swagger-ui .topbar .topbar-wrapper .link svg {
+                display: none;
+            }
+
+    .swagger-ui .topbar .floralia-swagger-logo {
+        display: block;
+        width: 260px;
+        max-width: 100%;
+        height: 76px;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    .swagger-ui .topbar .download-url-wrapper {
+        display: none;
+    }
+
+.swagger-ui .info {
+    margin: 40px 0;
+}
+
+    .swagger-ui .info .title {
+        color: #93465F;
+        font-family: Georgia, serif;
+        font-weight: 600;
+    }
+
+    .swagger-ui .info p,
+    .swagger-ui .info li {
+        color: #526756;
+    }
+
+.swagger-ui .opblock-tag {
+    color: #343C35;
+    border-bottom-color: #D7E2D5;
+}
+
+    .swagger-ui .opblock-tag:hover {
+        background: #E3EBE1;
+    }
+
+.swagger-ui .scheme-container {
+    background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(52, 60, 53, 0.05);
+}
+
+.swagger-ui .btn.execute {
+    background: #93465F;
+    border-color: #93465F;
+    color: #FFFFFF;
+}
+
+    .swagger-ui .btn.execute:hover {
+        background: #803B52;
+        border-color: #803B52;
+    }
+
+.swagger-ui section.models {
+    background: #FFFFFF;
+    border-color: #D7E2D5;
+    border-radius: 10px;
+}
+
+.swagger-ui .opblock {
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .swagger-ui .topbar .floralia-swagger-logo {
+        width: 210px;
+        height: 65px;
+    }
+
+    .swagger-ui .info .title {
+        font-size: 28px;
+    }
+}

@@ -23,4 +23,8 @@
     <ProjectReference Include="..\Floristeria.Infrastructure\Floristeria.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\products\" />
+  </ItemGroup>
+
 </Project>

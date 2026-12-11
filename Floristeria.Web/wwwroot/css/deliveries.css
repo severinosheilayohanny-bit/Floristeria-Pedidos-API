@@ -1,0 +1,197 @@
+﻿.stat-icon.lavender {
+    background: #EDE7F5;
+    color: #78638E;
+}
+
+.status-intransit {
+    background: #EDE7F5;
+    color: #78638E;
+}
+
+.delivery-table {
+    min-width: 1020px;
+}
+
+.delivery-reference-icon {
+    background: var(--sage-light);
+    color: var(--sage-dark);
+}
+
+.delivery-address,
+.delivery-date {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.delivery-address {
+    min-width: 170px;
+    max-width: 250px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.delivery-date {
+    min-width: 145px;
+}
+
+    .delivery-address svg,
+    .delivery-date svg {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        color: var(--sage-dark);
+    }
+
+.delivery-modal-card {
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+    .delivery-modal-card textarea,
+    .delivery-modal-card input[type="datetime-local"] {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--cream);
+        color: var(--dark);
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .delivery-modal-card textarea {
+        resize: vertical;
+        min-height: 85px;
+        line-height: 1.7;
+    }
+
+        .delivery-modal-card textarea:focus,
+        .delivery-modal-card input[type="datetime-local"]:focus {
+            border-color: var(--sage);
+        }
+
+        .delivery-modal-card textarea:disabled,
+        .delivery-modal-card input:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+.delivery-field-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.delivery-order-preview {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    margin-bottom: 20px;
+    background: var(--sage-light);
+    border-radius: 12px;
+}
+
+    .delivery-order-preview[hidden] {
+        display: none;
+    }
+
+.delivery-preview-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    background: var(--white);
+    color: var(--sage-dark);
+    flex-shrink: 0;
+}
+
+    .delivery-preview-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+.delivery-preview-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .delivery-preview-info strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .delivery-preview-info small {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--sage-dark);
+    }
+
+.delivery-preview-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+}
+
+    .delivery-preview-total strong {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--sage-dark);
+        white-space: nowrap;
+    }
+
+.delivery-full-field {
+    grid-column: 1 / -1;
+}
+
+.delivery-modal-card .order-delete-summary {
+    overflow-wrap: anywhere;
+}
+
+.delivery-modal-card .modal-footer {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .delivery-modal-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .delivery-order-preview {
+        flex-wrap: wrap;
+    }
+
+    .delivery-preview-total {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .delivery-modal-card {
+        max-height: 85vh;
+    }
+
+        .delivery-modal-card .modal-footer .button {
+            flex: 1;
+            justify-content: center;
+        }
+}

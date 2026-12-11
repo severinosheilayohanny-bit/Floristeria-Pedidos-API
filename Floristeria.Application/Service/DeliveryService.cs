@@ -32,7 +32,8 @@ namespace Floristeria.Application.Service
 
             if (!orderExists)
             {
-                return CreateErrorResult("El pedido no existe.");
+                return CreateErrorResult(
+                    "El pedido no existe o está cancelado.");
             }
 
             var deliveryExists =
@@ -42,7 +43,8 @@ namespace Floristeria.Application.Service
             if (deliveryExists)
             {
                 return CreateErrorResult(
-                    "Este pedido ya tiene una entrega registrada.");
+                    "Este pedido ya tiene una entrega registrada.",
+                    ServiceErrorType.Conflict);
             }
 
             if (string.IsNullOrWhiteSpace(dto.Address))
@@ -66,15 +68,20 @@ namespace Floristeria.Application.Service
                 DeliveredDate = null
             };
 
-            var createdDelivery =
-                await _deliveryRepository.AddAsync(delivery);
-
-            return new ServiceResult
+            try
             {
-                Success = true,
-                Message = "Entrega creada correctamente.",
-                Data = createdDelivery
-            };
+                var createdDelivery =
+                    await _deliveryRepository.AddAsync(delivery);
+
+                return CreateSuccessResult(
+                    "Entrega creada correctamente.", createdDelivery);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return CreateErrorResult(
+                    ex.Message,
+                    ServiceErrorType.Conflict);
+            }
         }
 
         public async Task<bool> UpdateAsync(
@@ -82,27 +89,53 @@ namespace Floristeria.Application.Service
         {
             var delivery = await _deliveryRepository.GetByIdAsync(id);
 
-            if (delivery == null)
+            if (delivery == null ||
+                delivery.Status == "Delivered" ||
+                delivery.Status == "Cancelled")
             {
                 return false;
             }
 
+            if (dto.Address != null)
+            {
+                if (string.IsNullOrWhiteSpace(dto.Address))
+                {
+                    return false;
+                }
+
+                var address = dto.Address.Trim();
+
+                if (address != delivery.Address &&
+                    delivery.Status != "Pending")
+                {
+                    return false;
+                }
+
+                delivery.Address = address;
+            }
+
+            if (dto.ScheduledDate.HasValue &&
+                dto.ScheduledDate.Value != delivery.ScheduledDate)
+            {
+                if (delivery.Status != "Pending" ||
+                    dto.ScheduledDate.Value <= DateTime.UtcNow)
+                {
+                    return false;
+                }
+
+                delivery.ScheduledDate = dto.ScheduledDate.Value;
+            }
+
             delivery.Status = dto.Status;
 
-            if (dto.Status == "Delivered")
-            {
-                delivery.DeliveredDate =
-                    delivery.DeliveredDate ?? DateTime.UtcNow;
-            }
-            else
-            {
-                delivery.DeliveredDate = null;
-            }
+            delivery.DeliveredDate = dto.Status == "Delivered"
+                ? DateTime.UtcNow
+                : null;
 
             return await _deliveryRepository.UpdateAsync(delivery);
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public override async Task<bool> DeleteAsync(int id)
         {
             return await _deliveryRepository.DeleteAsync(id);
         }

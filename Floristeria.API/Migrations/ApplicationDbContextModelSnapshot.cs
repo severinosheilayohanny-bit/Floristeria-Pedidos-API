@@ -22,7 +22,7 @@ namespace Floristeria.API.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Floristeria.API.Entities.Customer", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -54,7 +54,7 @@ namespace Floristeria.API.Migrations
                     b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.Delivery", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Delivery", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -89,7 +89,7 @@ namespace Floristeria.API.Migrations
                     b.ToTable("Deliveries");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.Order", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Order", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -99,6 +99,9 @@ namespace Floristeria.API.Migrations
 
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsStockDeducted")
+                        .HasColumnType("bit");
 
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
@@ -118,7 +121,7 @@ namespace Floristeria.API.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.OrderDetail", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.OrderDetail", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -150,7 +153,7 @@ namespace Floristeria.API.Migrations
                     b.ToTable("OrderDetails");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.Product", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -160,6 +163,9 @@ namespace Floristeria.API.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsAvailable")
@@ -181,20 +187,20 @@ namespace Floristeria.API.Migrations
                     b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.Delivery", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Delivery", b =>
                 {
-                    b.HasOne("Floristeria.API.Entities.Order", "Order")
+                    b.HasOne("Floristeria.Domain.Entities.Order", "Order")
                         .WithOne("Delivery")
-                        .HasForeignKey("Floristeria.API.Entities.Delivery", "OrderId")
+                        .HasForeignKey("Floristeria.Domain.Entities.Delivery", "OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.Order", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Order", b =>
                 {
-                    b.HasOne("Floristeria.API.Entities.Customer", "Customer")
+                    b.HasOne("Floristeria.Domain.Entities.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -203,15 +209,15 @@ namespace Floristeria.API.Migrations
                     b.Navigation("Customer");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.OrderDetail", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.OrderDetail", b =>
                 {
-                    b.HasOne("Floristeria.API.Entities.Order", "Order")
+                    b.HasOne("Floristeria.Domain.Entities.Order", "Order")
                         .WithMany("OrderDetails")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Floristeria.API.Entities.Product", "Product")
+                    b.HasOne("Floristeria.Domain.Entities.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -222,7 +228,7 @@ namespace Floristeria.API.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("Floristeria.API.Entities.Order", b =>
+            modelBuilder.Entity("Floristeria.Domain.Entities.Order", b =>
                 {
                     b.Navigation("Delivery");
 

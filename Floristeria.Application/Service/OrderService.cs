@@ -32,7 +32,9 @@ namespace Floristeria.Application.Service
 
             if (!customerExists)
             {
-                return CreateErrorResult("El cliente no existe.");
+                return CreateErrorResult(
+                    "El cliente no existe.",
+                    ServiceErrorType.NotFound);
             }
 
             if (dto.OrderDetails == null || dto.OrderDetails.Count == 0)
@@ -65,23 +67,32 @@ namespace Floristeria.Application.Service
 
             foreach (var item in dto.OrderDetails)
             {
+                if (item.Quantity <= 0)
+                {
+                    return CreateErrorResult(
+                        "La cantidad del producto debe ser mayor que cero.");
+                }
+
                 if (!products.TryGetValue(
                     item.ProductId, out var product))
                 {
                     return CreateErrorResult(
-                        $"El producto {item.ProductId} no existe.");
+                        $"El producto {item.ProductId} no existe.",
+                        ServiceErrorType.NotFound);
                 }
 
                 if (!product.IsAvailable)
                 {
                     return CreateErrorResult(
-                        $"El producto {product.Name} no está disponible.");
+                        $"El producto {product.Name} no está disponible.",
+                        ServiceErrorType.Conflict);
                 }
 
                 if (product.Stock < item.Quantity)
                 {
                     return CreateErrorResult(
-                        $"Stock insuficiente para {product.Name}.");
+                        $"Stock insuficiente para {product.Name}.",
+                        ServiceErrorType.Conflict);
                 }
 
                 var subtotal = product.Price * item.Quantity;
@@ -97,14 +108,19 @@ namespace Floristeria.Application.Service
                 order.Total += subtotal;
             }
 
-            var createdOrder = await _orderRepository.AddAsync(order);
-
-            return new ServiceResult
+            try
             {
-                Success = true,
-                Message = "Pedido creado correctamente.",
-                Data = createdOrder
-            };
+                var createdOrder = await _orderRepository.AddAsync(order);
+
+                return CreateSuccessResult(
+                    "Pedido creado correctamente.", createdOrder);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return CreateErrorResult(
+                    ex.Message,
+                    ServiceErrorType.Conflict);
+            }
         }
 
         public async Task<bool> UpdateAsync(
@@ -122,7 +138,7 @@ namespace Floristeria.Application.Service
             return await _orderRepository.UpdateAsync(order);
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public override async Task<bool> DeleteAsync(int id)
         {
             return await _orderRepository.DeleteAsync(id);
         }

@@ -1,0 +1,168 @@
+﻿/* Customers module */
+
+.customer-table {
+    min-width: 780px;
+}
+
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 230px;
+}
+
+.customer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+    .customer-avatar.rose {
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+    }
+
+    .customer-avatar.sage {
+        background: var(--sage-light);
+        color: var(--sage-dark);
+    }
+
+    .customer-avatar.cream {
+        background: #F6ECD7;
+        color: #92713B;
+    }
+
+    .customer-avatar.lavender {
+        background: #EDE7F5;
+        color: #78638E;
+    }
+
+.customer-details {
+    min-width: 0;
+    max-width: 280px;
+}
+
+    .customer-details strong {
+        display: block;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .customer-details small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+.customer-contact {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+}
+
+    .customer-contact svg,
+    .customer-address svg {
+        width: 16px;
+        height: 16px;
+        color: var(--sage);
+        flex-shrink: 0;
+    }
+
+.customer-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 150px;
+    max-width: 280px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+    .customer-address svg {
+        margin-top: 3px;
+    }
+
+.customer-no-address {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.customer-modal-card {
+    max-width: 580px;
+}
+
+.optional-label {
+    margin-left: 3px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.customer-form-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 14px;
+    margin-top: 5px;
+    border-radius: 9px;
+    background: var(--sage-light);
+    color: var(--sage-dark);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+    .customer-form-note svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+    }
+
+.customer-delete-note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+    .customer-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .customer-info {
+        gap: 10px;
+    }
+
+    .customer-modal-card {
+        padding: 20px;
+    }
+
+    .customer-form-note {
+        align-items: flex-start;
+    }
+}

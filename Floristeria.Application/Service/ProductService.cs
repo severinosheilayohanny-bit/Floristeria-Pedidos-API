@@ -33,7 +33,8 @@ namespace Floristeria.Application.Service
                 Description = dto.Description,
                 Price = dto.Price,
                 Stock = dto.Stock,
-                IsAvailable = dto.IsAvailable
+                IsAvailable = dto.IsAvailable,
+                ImageUrl = dto.ImageUrl
             };
 
             return await _productRepository.AddAsync(product);
@@ -54,11 +55,12 @@ namespace Floristeria.Application.Service
             product.Price = dto.Price;
             product.Stock = dto.Stock;
             product.IsAvailable = dto.IsAvailable;
+            product.ImageUrl = dto.ImageUrl ?? product.ImageUrl;
 
             return await _productRepository.UpdateAsync(product);
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public override async Task<bool> DeleteAsync(int id)
         {
             return await _productRepository.DeleteAsync(id);
         }

@@ -1,0 +1,66 @@
+﻿.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 0 0 18px;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 216px;
+    height: auto;
+    max-height: 190px;
+    object-fit: contain;
+    user-select: none;
+}
+
+.welcome-decoration {
+    flex-shrink: 0;
+    width: 190px;
+    margin-left: 24px;
+}
+
+.welcome-isotipo {
+    display: block;
+    width: 180px;
+    height: 150px;
+    max-width: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.toast-container {
+    z-index: 1100;
+}
+
+@media (max-width: 900px) {
+    .brand {
+        min-height: 165px;
+        padding-bottom: 15px;
+    }
+
+    .brand-logo {
+        max-width: 196px;
+        max-height: 175px;
+    }
+}
+
+@media (max-width: 560px) {
+    .welcome-decoration {
+        display: none;
+    }
+}
+
+@media (max-height: 750px) {
+    .brand {
+        min-height: 145px;
+        padding-bottom: 12px;
+    }
+
+    .brand-logo {
+        max-height: 150px;
+    }
+}

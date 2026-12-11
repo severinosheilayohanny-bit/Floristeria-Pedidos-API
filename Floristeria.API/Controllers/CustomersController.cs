@@ -1,4 +1,5 @@
 ﻿using Floristeria.Application.Contract;
+using Floristeria.Application.Core;
 using Floristeria.Application.Dtos.Customer;
 using Floristeria.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,6 @@ namespace Floristeria.API.Controllers
             _customerService = customerService;
         }
 
-        // GET: api/customers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Customer>>> GetCustomers()
         {
@@ -25,7 +25,6 @@ namespace Floristeria.API.Controllers
             return Ok(customers);
         }
 
-        // GET: api/customers/1
         [HttpGet("{id:int}")]
         public async Task<ActionResult<Customer>> GetCustomer(int id)
         {
@@ -33,13 +32,17 @@ namespace Floristeria.API.Controllers
 
             if (customer == null)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "El cliente no existe.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return Ok(customer);
         }
 
-        // POST: api/customers
         [HttpPost]
         public async Task<ActionResult<Customer>> CreateCustomer(
             CreateCustomerDto dto)
@@ -52,7 +55,6 @@ namespace Floristeria.API.Controllers
                 createdCustomer);
         }
 
-        // PUT: api/customers/1
         [HttpPut("{id:int}")]
         public async Task<IActionResult> UpdateCustomer(
             int id, UpdateCustomerDto dto)
@@ -61,24 +63,45 @@ namespace Floristeria.API.Controllers
 
             if (!updated)
             {
-                return NotFound();
+                return NotFound(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se encontró el cliente para actualizar.",
+                    ErrorType = ServiceErrorType.NotFound
+                });
             }
 
             return NoContent();
         }
 
-        // DELETE: api/customers/1
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteCustomer(int id)
         {
-            var deleted = await _customerService.DeleteAsync(id);
-
-            if (!deleted)
+            try
             {
-                return NotFound();
-            }
+                var deleted = await _customerService.DeleteAsync(id);
 
-            return NoContent();
+                if (!deleted)
+                {
+                    return NotFound(new ServiceResult
+                    {
+                        Success = false,
+                        Message = "No se encontró el cliente para eliminar.",
+                        ErrorType = ServiceErrorType.NotFound
+                    });
+                }
+
+                return NoContent();
+            }
+            catch (InvalidOperationException)
+            {
+                return Conflict(new ServiceResult
+                {
+                    Success = false,
+                    Message = "No se pudo eliminar el cliente. Puede tener pedidos asociados.",
+                    ErrorType = ServiceErrorType.Conflict
+                });
+            }
         }
     }
 }

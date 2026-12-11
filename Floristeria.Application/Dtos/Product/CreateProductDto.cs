@@ -16,5 +16,7 @@ namespace Floristeria.Application.Dtos.Product
         public int Stock { get; set; }
 
         public bool IsAvailable { get; set; } = true;
+
+        public string? ImageUrl { get; set; }
     }
 }
