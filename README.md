@@ -1,76 +1,215 @@
-## Sheila Severino (2024-1693)
+<div align="center">
 
-# Floristeria-Pedidos-API
+<img src="Floristeria.Web/wwwroot/images/branding/floralia-logo.png" alt="Floralia" width="260">
 
-API REST para la gestión de productos florales, clientes, pedidos y entregas, desarrollada con **ASP.NET Core Web API y .NET 10**.
+# Floralia
+
+### Cada flor cuenta una historia.
+
+Sistema de gestión de productos florales, clientes, pedidos y entregas.
+
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square)
+![CSharp](https://img.shields.io/badge/C%23-Backend-239120?style=flat-square)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-Funcional-819D85?style=flat-square)
+
+**Sheila Yohanny Severino — 2024-1693**
+
+Instituto Tecnológico de las Américas (ITLA)  
+Programación II — Proyecto final
+
+</div>
+
+---
 
 ## Descripción del proyecto
 
-Este proyecto consiste en el desarrollo de una API REST para administrar los procesos principales de una floristería. Permite gestionar productos, registrar clientes, crear pedidos con sus respectivos detalles y administrar las entregas asociadas.
+Floralia es un sistema de gestión administrativa diseñado para facilitar las operaciones principales de una floristería, permitiendo administrar productos, clientes, pedidos, inventario y entregas desde una interfaz web centralizada.
 
-Se desarrolla como parte de la asignatura **Programación II**, aplicando arquitectura por capas, Entity Framework Core, SQL Server, inyección de dependencias y control de versiones con Git y GitHub.
+El sistema integra una aplicación web con una API REST desarrollada en ASP.NET Core, utilizando SQL Server como motor de base de datos.
+
+Este proyecto fue desarrollado como parte de la asignatura Programación II, aplicando programación orientada a objetos, arquitectura por capas, patrones de diseño, acceso a datos, lógica de negocio y comunicación entre aplicaciones mediante HTTP.
+
+## Funcionalidades
+
+### Dashboard administrativo
+
+- Indicadores generales de productos, clientes, pedidos y entregas.
+- Resumen de importes de pedidos completados y activos.
+- Distribución de pedidos por estado.
+- Alertas de inventario bajo.
+- Seguimiento de entregas activas.
+- Consulta de pedidos recientes.
+- Accesos rápidos a las operaciones principales.
+
+### Gestión de productos
+
+- Registro, consulta, edición y eliminación de productos.
+- Administración de precios, existencias y disponibilidad.
+- Carga y visualización de fotografías.
+- Búsqueda y filtrado de productos.
+- Protección contra la eliminación de productos asociados a pedidos.
+
+### Gestión de clientes
+
+- Registro y actualización de información de clientes.
+- Administración de nombres, correos, teléfonos y direcciones.
+- Búsqueda y filtrado de clientes.
+- Validación de los datos ingresados.
+- Protección de clientes con pedidos asociados.
+
+### Gestión de pedidos
+
+- Registro de pedidos con múltiples productos.
+- Selección de clientes y productos disponibles.
+- Cálculo automático de subtotales y totales.
+- Validación de existencias.
+- Descuento automático del inventario.
+- Restauración de existencias al cancelar pedidos.
+- Consulta de los detalles de cada pedido.
+- Administración de estados: pendiente, confirmado, completado y cancelado.
+- Protección de pedidos finalizados.
+
+### Gestión de entregas
+
+- Programación de entregas a domicilio.
+- Administración de direcciones y fechas.
+- Seguimiento del estado de cada entrega.
+- Validación de pedidos asociados.
+- Prevención de entregas duplicadas.
+- Registro de la fecha real de entrega.
+- Actualización automática del pedido al completar su entrega.
 
 ## Tecnologías utilizadas
 
-- C# y .NET 10
-- ASP.NET Core Web API
-- Entity Framework Core
-- SQL Server
-- Swagger
-- Visual Studio 2026
-- Git y GitHub
+| Tecnología | Aplicación |
+|---|---|
+| C# | Desarrollo del backend |
+| .NET 10 | Plataforma de desarrollo |
+| ASP.NET Core Web API | Servicios REST |
+| Entity Framework Core | Acceso a datos y persistencia |
+| SQL Server | Base de datos relacional |
+| HTML5 | Estructura de la interfaz |
+| CSS3 | Diseño visual y adaptable |
+| JavaScript | Interactividad y comunicación HTTP |
+| Fetch API | Consumo de los servicios REST |
+| Lucide | Iconografía de la interfaz |
+| Swagger | Documentación y pruebas de la API |
+| Visual Studio 2026 | Entorno de desarrollo |
+| Git y GitHub | Control de versiones |
 
-## Arquitectura del proyecto
+## Arquitectura del sistema
 
-La solución está organizada en cuatro proyectos independientes:
+La solución está organizada en cinco proyectos, separando las responsabilidades de presentación, comunicación, lógica de negocio, dominio y persistencia.
+
+```mermaid
+flowchart TD
+    WEB["Floristeria.Web"]
+    API["Floristeria.API"]
+    APP["Floristeria.Application"]
+    DOM["Floristeria.Domain"]
+    INF["Floristeria.Infrastructure"]
+    DB[("SQL Server")]
+
+    WEB -->|HTTP / JSON| API
+    API --> APP
+    APP -->|Contratos| DOM
+    API -. Inyección de dependencias .-> INF
+    INF -->|Implementación de repositorios| DOM
+    INF -->|Entity Framework Core| DB
+```
+
+### Floristeria.Web
+
+Capa de presentación del sistema.
+
+Contiene la interfaz administrativa de Floralia, desarrollada con HTML, CSS y JavaScript. Consume los servicios de la API mediante solicitudes HTTP, sin acceder directamente a la base de datos.
 
 ### Floristeria.API
 
-Capa de presentación y exposición de los endpoints HTTP.
+Capa encargada de exponer los servicios REST.
 
-- **Controllers:** productos, clientes, pedidos y entregas.
-- **Migrations:** migraciones de Entity Framework Core.
-- **Program.cs:** configuración de servicios e inyección de dependencias.
+- Controladores HTTP.
+- Configuración de servicios.
+- Inyección de dependencias.
+- Configuración de CORS.
+- Migraciones de Entity Framework Core.
+- Documentación interactiva mediante Swagger.
+- Administración de archivos estáticos y fotografías.
 
 ### Floristeria.Application
 
-Capa encargada de implementar los servicios y la lógica de negocio del sistema.
+Capa encargada de los servicios y la lógica de negocio.
 
-- **Contract:** interfaces de los servicios.
-- **Core:** BaseService, IBaseService y ServiceResult.
-- **Dtos:** modelos de transferencia de datos organizados por módulo.
-- **Service:** implementación de ProductService, CustomerService, OrderService y DeliveryService.
-
-Los servicios gestionan las operaciones y validaciones del negocio, evitando que estas responsabilidades permanezcan directamente en los controladores.
+- Contract: interfaces de servicios.
+- Core: clases base y modelos de respuesta.
+- Dtos: objetos de transferencia de datos.
+- Service: implementación de los servicios.
 
 ### Floristeria.Domain
 
-Capa que define las entidades del negocio y los contratos de los repositorios.
+Capa que representa las entidades y los contratos principales del negocio.
 
-- **Entities:** Product, Customer, Order, OrderDetail y Delivery.
-- **Interfaces:** IProductRepository, ICustomerRepository, IOrderRepository e IDeliveryRepository.
+Entidades:
+
+- Product
+- Customer
+- Order
+- OrderDetail
+- Delivery
+
+También contiene las interfaces de los repositorios.
 
 ### Floristeria.Infrastructure
 
 Capa responsable del acceso a datos y la persistencia.
 
-- **Context:** ApplicationDbContext.
-- **Repositories:** implementación de los repositorios.
-- **Interfaces:** contratos específicos para consultas de infraestructura.
-- **Models:** modelos de consulta, incluyendo OrderSummaryModel.
+- Context: ApplicationDbContext.
+- Repositories: implementación de los repositorios.
+- Interfaces: contratos específicos de infraestructura.
+- Models: modelos utilizados en consultas.
 
-Esta separación permite organizar las responsabilidades del sistema y facilitar su mantenimiento.
+## Programación orientada a objetos
 
-## Funcionalidades implementadas
+Durante el desarrollo del sistema se aplicaron los siguientes conceptos:
 
-- **Productos:** operaciones CRUD para administrar productos florales, precios, existencias y disponibilidad.
-- **Clientes:** registro, consulta, actualización y eliminación de clientes.
-- **Pedidos:** creación de pedidos, validación de productos y existencias, cálculo de totales y actualización de estados.
-- **Entregas:** registro y administración de entregas, validación de fechas y actualización de estados.
-- **Resúmenes de pedidos:** consulta mediante `GET /api/Orders/summaries`.
-- **Capa de servicios:** implementación de contratos y servicios para los cuatro módulos.
-- **Persistencia:** acceso a SQL Server mediante Entity Framework Core y repositorios.
-- **Validaciones:** comprobación de datos recibidos y aplicación de reglas de negocio.
+- Clases y objetos.
+- Constructores.
+- Encapsulamiento.
+- Herencia.
+- Abstracción.
+- Polimorfismo.
+- Clases abstractas.
+- Métodos abstractos.
+- Sobrecarga de métodos.
+- Implementación de interfaces.
+
+La clase abstracta BaseService permite reutilizar comportamientos comunes entre los servicios, mientras que las interfaces facilitan la separación de responsabilidades y la inyección de dependencias.
+
+## Patrones y prácticas de diseño
+
+- Patrón Repository.
+- Capa de servicios.
+- Inyección de dependencias.
+- Data Transfer Objects (DTO).
+- Separación de responsabilidades.
+- Arquitectura por capas.
+- Comunicación cliente-servidor mediante REST.
+- Gestión transaccional de operaciones relacionadas.
+
+## Base de datos
+
+El sistema utiliza SQL Server con Entity Framework Core y migraciones Code First.
+
+Las relaciones principales son:
+
+- Un cliente puede tener múltiples pedidos.
+- Un pedido puede contener múltiples detalles.
+- Un producto puede aparecer en múltiples detalles de pedidos.
+- Un pedido puede tener una entrega asociada de manera opcional.
+
+Las operaciones de registro y cancelación de pedidos utilizan transacciones para mantener la consistencia del inventario.
 
 ## Endpoints principales
 
@@ -81,60 +220,165 @@ Esta separación permite organizar las responsabilidades del sistema y facilitar
 | Pedidos | `/api/Orders` | GET, POST, PUT, DELETE |
 | Entregas | `/api/Deliveries` | GET, POST, PUT, DELETE |
 | Resúmenes | `/api/Orders/summaries` | GET |
+| Fotografías | `/api/Images/products` | POST |
 
-Los endpoints pueden consultarse y probarse mediante Swagger.
+Las operaciones individuales de consulta, actualización y eliminación utilizan el identificador correspondiente en la ruta.
 
-## Base de datos
+La API utiliza códigos de estado HTTP para comunicar los resultados de las operaciones y las validaciones del sistema.
 
-El proyecto utiliza **SQL Server** con Entity Framework Core y migraciones Code First.
+## Instalación y ejecución
 
-Las entidades principales son Product, Customer, Order, OrderDetail y Delivery.
+### Requisitos previos
 
-El contexto `ApplicationDbContext` se encuentra en `Floristeria.Infrastructure`, mientras que las migraciones se mantienen en `Floristeria.API`.
+- Visual Studio 2026.
+- SDK de .NET 10.
+- Carga de trabajo de ASP.NET y desarrollo web.
+- SQL Server Express o una instancia compatible de SQL Server.
+- SQL Server Management Studio, recomendado para administrar la base de datos.
 
-La cadena de conexión se configura mediante `appsettings.json`, utilizando la configuración correspondiente al entorno local.
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/severinosheilayohanny-bit/Floristeria-Pedidos-API.git
+cd Floristeria-Pedidos-API
+```
+
+### 2. Abrir la solución
+
+Abrir el archivo `Floristeria.slnx` en Visual Studio y restaurar las dependencias NuGet.
+
+### 3. Configurar la conexión
+
+La cadena de conexión se encuentra en:
+
+`Floristeria.API/appsettings.json`
+
+Configuración predeterminada:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.\\SQLEXPRESS;Database=FloristeriaDB;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+```
+
+Si se utiliza una instancia diferente de SQL Server, modificar el valor de `Server` según la configuración del equipo.
+
+### 4. Crear la base de datos
+
+Abrir la consola del Administrador de paquetes NuGet en Visual Studio:
+
+Tools > NuGet Package Manager > Package Manager Console
+
+Ejecutar:
+
+```powershell
+Update-Database -Project Floristeria.API -StartupProject Floristeria.API
+```
+
+Este comando aplica las migraciones existentes y crea la estructura de la base de datos.
+
+### 5. Cargar los datos de demostración
+
+Abrir SQL Server Management Studio y seleccionar la base de datos `FloristeriaDB`.
+
+Ejecutar el archivo:
+
+`database/DemoData.sql`
+
+Este paso es opcional y permite utilizar registros de demostración para explorar las funcionalidades del sistema.
+
+El script debe ejecutarse únicamente sobre una base de datos recién creada y sin registros comerciales existentes.
+
+### 6. Configurar los proyectos de inicio
+
+Configurar la solución para ejecutar simultáneamente:
+
+- Floristeria.API
+- Floristeria.Web
+
+Seleccionar el perfil de inicio `Floralia - Full System`, si está disponible, o configurar ambos proyectos manualmente con sus perfiles HTTPS.
+
+### 7. Ejecutar el sistema
+
+Presionar F5 en Visual Studio.
+
+| Aplicación | Dirección |
+|---|---|
+| Floralia Web | https://localhost:7203 |
+| API REST | https://localhost:7024 |
+| Swagger | https://localhost:7024/swagger/index.html |
+
+La aplicación web y la API deben permanecer en ejecución simultáneamente.
+
+Si se modifican los puertos, actualizar también la dirección de la API en `Floristeria.Web/wwwroot/js/api.js` y la configuración de CORS en `Floristeria.API/Program.cs`.
+
+## Pruebas y verificaciones
+
+Durante el desarrollo se realizaron pruebas funcionales y de integración para comprobar:
+
+- Registro, consulta, actualización y eliminación de datos.
+- Comunicación entre la interfaz web y la API.
+- Validación de datos incorrectos.
+- Control automático de inventario.
+- Restauración de existencias.
+- Protección de registros relacionados.
+- Gestión de pedidos y entregas.
+- Actualización de indicadores administrativos.
+- Persistencia de datos después de reiniciar el sistema.
+- Respuestas HTTP mediante Swagger.
+- Compilación exitosa de los cinco proyectos.
+
+## Identidad visual
+
+Floralia cuenta con una identidad visual propia, inspirada en la naturaleza y el comercio floral.
+
+La interfaz utiliza tonos rosados, verdes y crema, acompañados de elementos visuales que facilitan la navegación y mantienen una presentación consistente entre los diferentes módulos.
+
+La documentación interactiva de Swagger también incorpora la identidad visual del proyecto.
 
 ## Organización del repositorio
 
-El proyecto utiliza una metodología de trabajo basada en Git Flow:
+El desarrollo se realizó mediante ramas de trabajo para mantener el historial de las asignaciones y las funcionalidades implementadas.
 
-- **main:** rama reservada para la versión estable del producto.
-- **develop:** rama que contiene la entrega de la Tarea 3.
-- **application:** rama que incorpora la capa de servicios correspondiente a la Tarea 4.
-- **feature/***: ramas utilizadas para implementar funcionalidades específicas.
+| Rama | Propósito |
+|---|---|
+| main | Versión estable del proyecto |
+| develop | Implementación correspondiente a la Tarea 3 |
+| application | Implementación correspondiente a la Tarea 4 |
+| final-project | Desarrollo e integración del proyecto final |
+| feature/* | Desarrollo de funcionalidades específicas |
 
-Las ramas `develop` y `application` se mantienen independientes para facilitar la revisión de ambas asignaciones.
-
-### Pull Requests de funcionalidades
+### Historial de Pull Requests
 
 - [PR #5 — Productos](../../pull/5)
 - [PR #6 — Clientes](../../pull/6)
 - [PR #7 — Pedidos](../../pull/7)
 - [PR #8 — Entregas](../../pull/8)
-- [PR #9 — Implementación de Domain e Infrastructure](../../pull/9)
+- [PR #9 — Domain e Infrastructure](../../pull/9)
 
-## Verificaciones
+## Alcance del proyecto
 
-- Recompilación exitosa de los cuatro proyectos, sin errores.
-- Pruebas de consultas mediante Swagger.
-- Validación de creación de pedidos con cliente inexistente.
-- Registro y actualización de una entrega.
-- Verificación de la integración entre API, Application, Domain e Infrastructure.
+Floralia fue desarrollado con fines académicos y está diseñado para ejecutarse en un entorno local de demostración.
 
-## Datos de revisión
+El sistema se concentra en la gestión administrativa de una floristería. No incluye procesamiento de pagos electrónicos, autenticación de usuarios ni despliegue en un servidor de producción.
 
-### Tarea 3 — Domain e Infrastructure
+## Autora
 
-**Rama:** `develop`
+**Sheila Yohanny Severino**  
+Matrícula: 2024-1693  
+Carrera: Desarrollo de Software  
+Asignatura: Programación II  
+Institución: Instituto Tecnológico de las Américas (ITLA)  
+Año: 2026
 
-Implementación de las capas Domain e Infrastructure, incluyendo entidades, interfaces, repositorios, modelos y contexto de base de datos, integradas con una API REST funcional.
+---
 
-### Tarea 4 — Capa de servicios
+<div align="center">
 
-**Rama:** `application`
+<img src="Floristeria.Web/wwwroot/images/branding/floralia-isotipo.png" alt="Floralia" width="65">
 
-Implementación de la capa Application con las carpetas Contract, Core, Dtos y Service.
+**Hecho para florecer.**
 
-Se desarrollaron los servicios de productos, clientes, pedidos y entregas, integrándolos con los controladores mediante inyección de dependencias.
-
-La solución fue compilada correctamente y se realizaron pruebas funcionales mediante Swagger.
+</div>
