@@ -361,7 +361,7 @@ El desarrollo se realizó mediante ramas de trabajo para mantener el historial d
 ## Entregables del proyecto final
 
 - [Documentación final del proyecto](DOCUMENTACION/Prog2_csharp_martes_ProyectoFinal_SheilaSeverino_20241693.pdf)
-- [Presentación de Floralia](DOCUMENTACION/Floralia%20-%20Presentaci%C3%B3n%20del%20Proyecto%20Final.pdf)
+- [Presentación de Floralia](DOCUMENTACION/Floralia_Presentacion_del_Proyecto_Final.pdf)
 - [Video de presentación y demostración en YouTube](https://www.youtube.com/watch?v=PCxMEi3KgTY)
 
 ## Alcance del proyecto
