@@ -358,11 +358,17 @@ El desarrollo se realizó mediante ramas de trabajo para mantener el historial d
 - [PR #8 — Entregas](../../pull/8)
 - [PR #9 — Domain e Infrastructure](../../pull/9)
 
+## Entregables del proyecto final
+
+- [Documentación final del proyecto](DOCUMENTACION/Prog2_csharp_martes_ProyectoFinal_SheilaSeverino_20241693.pdf)
+- [Presentación de Floralia](DOCUMENTACION/Floralia_Presentacion_del_Proyecto_Final.pdf)
+- [Video de presentación y demostración en YouTube](https://www.youtube.com/watch?v=PCxMEi3KgTY)
+
 ## Alcance del proyecto
 
 Floralia fue desarrollado con fines académicos y está diseñado para ejecutarse en un entorno local de demostración.
 
-El sistema se concentra en la gestión administrativa de una floristería. No incluye procesamiento de pagos electrónicos, autenticación de usuarios ni despliegue en un servidor de producción.
+El sistema se concentra en la gestión administrativa de una floristería.
 
 ## Autora
 
